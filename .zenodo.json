@@ -1,0 +1,21 @@
+{
+  "title": "Unconditional Disproof of Erdős Problem #1131: An Explicit Node Family Beating 2 - (1 + o(1))/n",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "1.0.0",
+  "description": "We unconditionally disprove Erdős Problem #1131 (whether min_{x_1 < ... < x_n in [-1,1]} int_{-1}^1 sum l_k(x)^2 dx = 2 - (1 + o(1))/n). Using the explicit node polynomial omega_n(x) = P_n(x) - (8/9)P_{n-2}(x) - (1/9)P_{n-4}(x) (n >= 5), we prove in four self-contained steps that all n roots are real, simple, and lie in [-1,1], and that liminf n(2 - I(omega_n)) >= 3 - (73/24)arctan(3/4) ~ 1.042684 > 41047/40960 > 1. Includes independent SymPy and 50-digit mpmath verifiers.",
+  "creators": [
+    {
+      "name": "Arun, Rohan"
+    }
+  ],
+  "keywords": [
+    "Erdős Problem #1131",
+    "Lagrange interpolation",
+    "Legendre polynomials",
+    "approximation theory",
+    "disproof"
+  ],
+  "license": "CC-BY-4.0",
+  "access_right": "open"
+}

@@ -1,0 +1,269 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{remark}{Remark}
+
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\title{Unconditional Disproof of Erd\H{o}s Problem~\#1131:\\An Explicit Node Family Beating \texorpdfstring{$2 - \frac{1 + o(1)}{n}$}{2 - (1 + o(1))/n}}
+\author{Rohan Arun}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For $n$ distinct nodes $-1 \le x_1 < x_2 < \dots < x_n \le 1$, let $\ell_k(x) = \prod_{j \ne k} \frac{x - x_j}{x_k - x_j}$ be the $k$-th Lagrange fundamental polynomial, and define
+\[
+  I(x_1, \dots, x_n) \;:=\; \int_{-1}^{1} \sum_{k=1}^{n} \ell_k(x)^2 \, dx.
+\]
+Erd\H{o}s (Problem~\#1131; see Erd\H{o}s--Szabados--Varma--V\'ertesi~1994) asked whether
+\[
+  \min_{-1 \le x_1 < \dots < x_n \le 1} I(x_1, \dots, x_n) \;=\; 2 - \frac{1 + o(1)}{n} \qquad \text{as } n \to \infty.
+\]
+We disprove this conjecture unconditionally. For every $n \ge 5$, let $P_m$ denote the $m$-th Legendre polynomial ($P_m(1) = 1$), and define
+\[
+  \omega_n(x) \;:=\; \bigl(P_n(x) - P_{n-2}(x)\bigr) + \frac{1}{9}\bigl(P_{n-2}(x) - P_{n-4}(x)\bigr)
+  \;=\; P_n(x) - \frac{8}{9} P_{n-2}(x) - \frac{1}{9} P_{n-4}(x).
+\]
+We prove in four elementary, completely self-contained steps that: (i)~for every $n \ge 5$, $\omega_n$ has $n$ distinct real roots $-1 = x_1 < x_2 < \dots < x_n = 1$ in $[-1, 1]$; and (ii)~at these nodes,
+\[
+  \liminf_{n \to \infty} n\bigl(2 - I(x_1, \dots, x_n)\bigr)
+  \;\ge\; 3 - \frac{73}{24}\arctan\!\left(\frac{3}{4}\right)
+  \;\approx\; 1.0426841274 \;>\; \frac{41047}{40960} \;>\; 1.
+\]
+Thus $\min I(x_1, \dots, x_n) \le 2 - \frac{41047}{40960\,n}$ for all sufficiently large $n$, unconditionally refuting $2 - \frac{1 + o(1)}{n}$.
+\end{abstract}
+
+\section{Introduction}
+
+For $n \ge 2$ and $n$ distinct interpolation nodes $-1 \le x_1 < x_2 < \dots < x_n \le 1$, let
+\[
+  \ell_k(x) \;:=\; \prod_{\substack{j=1 \\ j \ne k}}^{n} \frac{x - x_j}{x_k - x_j}
+  \qquad (1 \le k \le n)
+\]
+be the Lagrange fundamental polynomials, and consider the $L^2$-norm integral
+\[
+  I(x_1, \dots, x_n) \;:=\; \int_{-1}^{1} \sum_{k=1}^{n} \ell_k(x)^2 \, dx.
+\]
+Fej\'er observed that for the Gauss--Lobatto nodes (the zeros of $P_n(x) - P_{n-2}(x)$), one has $\sum_{k=1}^n \ell_k(x)^2 \le 1$ on $[-1, 1]$ and $I_{\mathrm{Lob}}(n) = 2 - \frac{2}{2n - 1} = 2 - \frac{1 + o(1)}{n}$. In connection with the extremal behavior of $I(x_1, \dots, x_n)$ (see Erd\H{o}s--Szabados--Varma--V\'ertesi~\cite{esvv1994}, Szabados~\cite{szabados}, and Brutman--Toledano~\cite{bt}), Erd\H{o}s~\cite{erdos1131} asked whether
+\[
+  \min_{-1 \le x_1 < \dots < x_n \le 1} I(x_1, \dots, x_n) \;=\; 2 - \frac{1 + o(1)}{n}
+  \qquad \text{as } n \to \infty.
+\]
+Note that a recent preprint of Zeraoulia~\cite{zeraoulia2026} approached Problem~\#1131 conditionally on an unproved Airy-kernel conjecture; no unconditional disproof was previously known.
+
+We resolve Erd\H{o}s Problem~\#1131 unconditionally in the negative via an explicit one-parameter perturbation of the Gauss--Lobatto polynomial.
+
+\begin{theorem}[Unconditional Disproof of Erd\H{o}s Problem~\#1131]\label{thm:main}
+For every integer $n \ge 5$, let $P_m$ be the $m$-th Legendre polynomial normalized by $P_m(1) = 1$, and define
+\[
+  \omega_n(x) \;:=\; \bigl(P_n(x) - P_{n-2}(x)\bigr) + \frac{1}{9}\bigl(P_{n-2}(x) - P_{n-4}(x)\bigr)
+  \;=\; P_n(x) - \frac{8}{9} P_{n-2}(x) - \frac{1}{9} P_{n-4}(x).
+\]
+Then:
+\begin{enumerate}
+  \item For every $n \ge 5$, $\omega_n(x)$ has $n$ distinct real roots $-1 = x_1 < x_2 < \dots < x_n = 1$ in $[-1, 1]$.
+  \item At these nodes,
+  \[
+    \liminf_{n \to \infty} n\bigl(2 - I(x_1, \dots, x_n)\bigr)
+    \;\ge\; c\!\left(\frac{1}{9}\right)
+    \;:=\; 3 - \frac{73}{24}\arctan\!\left(\frac{3}{4}\right)
+    \;\approx\; 1.0426841274 \;>\; \frac{41047}{40960} \;>\; 1.
+  \]
+\end{enumerate}
+In particular, for all sufficiently large $n$, $\min_{-1 \le x_1 < \dots < x_n \le 1} I(x_1, \dots, x_n) \le 2 - \frac{41047}{40960\,n}$, strictly disproving $2 - \frac{1 + o(1)}{n}$.
+\end{theorem}
+
+\begin{remark}
+The proof below works for any $\beta \in (0, 1/4)$ with asymptotic constant
+\[
+  c(\beta) \;=\; 3 - \frac{2(1 - \beta + \beta^2)}{1 - \beta} \cdot \frac{\arctan(2\sqrt{\beta}/(1-\beta))}{2\sqrt{\beta}}
+  \;=\; 1 + \frac{2}{3}\beta + O(\beta^2) \;>\; 1.
+\]
+We fix $\beta = \frac{1}{9}$ so that $\sqrt{\beta} = \frac{1}{3}$ and $\frac{2\sqrt{\beta}}{1 - \beta} = \frac{3}{4}$ are rational. At $\beta = 0$, $\omega_n = P_n - P_{n-2}$ recovers the Gauss--Lobatto nodes with $c(0) = 1$.
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+Throughout, fix $\beta = \frac{1}{9}$ and $n \ge 5$.
+
+\subsection{Step 1: All $n$ Roots of $\omega_n$ Are Real, Simple, and Lie in $[-1, 1]$}
+
+Since $P_m(1) = 1$ and $P_m(-1) = (-1)^m$ for all $m \ge 0$, we have $\omega_n(1) = \omega_n(-1) = 0$, so $x = \pm 1$ are roots of $\omega_n$.
+
+Let $-1 < y_1 < y_2 < \dots < y_{n-1} < 1$ be the $n - 1$ distinct real roots of $P_{n-1}(x)$. Fix any $y = y_j$ ($P_{n-1}(y) = 0$, and $P_{n-2}(y) \ne 0$ by interlacing of zeros of $P_{n-1}$ and $P_{n-2}$). Applying the three-term Legendre recurrence $(k + 1)P_{k+1}(x) - (2k + 1)x P_k(x) + k P_{k-1}(x) = 0$ at $x = y$:
+\begin{enumerate}
+  \item For $k = n - 1$: $n P_n(y) + (n - 1)P_{n-2}(y) = 0$, so $P_n(y) - P_{n-2}(y) = -\frac{2n-1}{n} P_{n-2}(y) = \frac{2n-1}{n-1} P_n(y)$.
+  \item For $k = n - 2$: $P_{n-3}(y) = \frac{2n - 3}{n - 2}\, y P_{n-2}(y)$.
+  \item For $k = n - 3$: substituting $P_{n-3}(y)$ into $(n - 2)P_{n-2}(y) - (2n - 5)y P_{n-3}(y) + (n - 3)P_{n-4}(y) = 0$ yields
+  \[
+    P_{n-2}(y) - P_{n-4}(y) \;=\; \frac{2n - 5}{n - 3}\left(1 - \frac{2n - 3}{n - 2}\, y^2\right) P_{n-2}(y).
+  \]
+\end{enumerate}
+For every $y \in (-1, 1)$ and $n \ge 5$, we have
+\[
+  \left|1 - \frac{2n - 3}{n - 2}\, y^2\right| \;\le\; \max\!\left(1,\, \frac{2n - 3}{n - 2} - 1\right) \;=\; \frac{n - 1}{n - 2} \;\le\; \frac{4}{3},
+\]
+and $\frac{n(2n - 5)}{(2n - 1)(n - 3)} \le \frac{25}{18}$, since $25(2n^2 - 7n + 3) - 18(2n^2 - 5n) = (n - 5)(14n - 15) \ge 0$ for all $n \ge 5$. Hence
+\[
+  \left|\frac{\frac{1}{9}\bigl(P_{n-2}(y_j) - P_{n-4}(y_j)\bigr)}{P_n(y_j) - P_{n-2}(y_j)}\right|
+  \;\le\; \frac{1}{9}\cdot \frac{25}{18}\cdot \frac{4}{3} \;=\; \frac{50}{243} \;<\; 1.
+\]
+Consequently, $\sgn(\omega_n(y_j)) = \sgn(P_n(y_j) - P_{n-2}(y_j)) = \sgn(P_n(y_j)) \ne 0$ for every $j = 1, \dots, n - 1$. Since the zeros of $P_{n-1}$ strictly interlace the simple zeros of $P_n$, the signs of $\omega_n(y_1), \dots, \omega_n(y_{n-1})$ strictly alternate. By the Intermediate Value Theorem, $\omega_n$ has at least one root in each of the $n - 2$ open intervals $(y_1, y_2), \dots, (y_{n-2}, y_{n-1}) \subset (-1, 1)$. Together with $x_1 = -1$ and $x_n = 1$, this accounts for all $\deg(\omega_n) = n$ roots, so all $n$ roots of $\omega_n$ are real, simple, and lie in $[-1, 1]$.
+
+\subsection{Step 2: Exact Two-Sum Identity for \texorpdfstring{$2 - I(\omega_n)$}{2 - I(omega\_n)}}
+
+Define the two strictly positive root sums
+\[
+  S_0(n) \;:=\; \sum_{k=1}^{n} \frac{1}{\omega_n'(x_k)^2}, \qquad S_2(n) \;:=\; \sum_{k=1}^{n} \frac{x_k^2}{\omega_n'(x_k)^2}.
+\]
+
+\begin{lemma}[Exact Two-Sum Identity]\label{lem:twosum}
+For every $n \ge 5$ and $\beta \in \mathbb{R}$ such that $\omega_n(x) = P_n(x) + (\beta - 1)P_{n-2}(x) - \beta P_{n-4}(x)$ has $n$ simple real roots $x_1, \dots, x_n$,
+\[
+  2 - I(x_1, \dots, x_n) \;=\; C_0(n, \beta)\, S_0(n) + C_2(n, \beta)\, S_2(n),
+\]
+where
+\begin{align*}
+  C_0(n, \beta) &\;=\; \frac{2(1 - \beta)(2n - 1) + \beta(2n - 1)(2n - 3)}{n(n - 1)} - \frac{\beta(2n - 3)(2n - 5) + 2\beta(1 - \beta)(2n - 5)}{(n - 2)(n - 3)}, \\
+  C_2(n, \beta) &\;=\; \frac{6\beta(2n - 1)(2n - 3)(2n - 5)}{n(n - 1)(n - 2)(n - 3)}.
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+Since $\sum_{k=1}^n \ell_k(x) \equiv 1$, the degree-$(2n - 2)$ polynomial $R_n(x) := 1 - \sum_{k=1}^n \ell_k(x)^2$ vanishes at every node $x_1, \dots, x_n$. Thus $R_n(x) = \omega_n(x) Q_n(x)$ for a unique polynomial $Q_n(x) = \sum_{j=0}^{n-2} q_j P_j(x)$ of degree $n - 2$, and Legendre orthogonality ($\int_{-1}^1 P_i P_j \, dx = \frac{2}{2j+1}\delta_{ij}$) gives
+\begin{equation}\label{eq:orth}
+  2 - I(x_1, \dots, x_n) \;=\; \int_{-1}^{1} \omega_n(x) Q_n(x)\, dx
+  \;=\; \frac{2(\beta - 1)}{2n - 3}\, q_{n-2} - \frac{2\beta}{2n - 7}\, q_{n-4}.
+\end{equation}
+Using $\ell_k(x) = \frac{\omega_n(x)}{\omega_n'(x_k)(x - x_k)}$, we have for $|x| > 1$,
+\[
+  Q_n(x) \;=\; \frac{1}{\omega_n(x)} - \sum_{k=1}^{n} \frac{\omega_n(x)}{\omega_n'(x_k)^2 (x - x_k)^2}.
+\]
+As $x \to \infty$, $\omega_n(x)^{-1} = O(x^{-n})$ does not affect $Q_n$. By parity $\omega_n(-x) = (-1)^n \omega_n(x)$, we have $\omega_n(x) = A x^n + B x^{n-2} + O(x^{n-4})$ and $\sum_{k=1}^n x_k / \omega_n'(x_k)^2 = 0$. Expanding $(x - x_k)^{-2} = x^{-2} + 2 x_k x^{-3} + 3 x_k^2 x^{-4} + O(x^{-5})$ gives
+\[
+  Q_n(x) \;=\; -A S_0(n) x^{n-2} - \bigl(B S_0(n) + 3 A S_2(n)\bigr) x^{n-4} + O(x^{n-6}).
+\]
+Writing $P_m(x) = a_m x^m - b_m x^{m-2} + O(x^{m-4})$ with $a_m = \frac{(2m)!}{2^m (m!)^2}$ and $\frac{b_m}{a_m} = \frac{m(m-1)}{2(2m-1)}$, set
+\[
+  r_1 \;:=\; \frac{a_n}{a_{n-2}} \;=\; \frac{(2n - 1)(2n - 3)}{n(n - 1)}, \qquad
+  r_2 \;:=\; \frac{a_{n-2}}{a_{n-4}} \;=\; \frac{(2n - 5)(2n - 7)}{(n - 2)(n - 3)}.
+\]
+Then $A = a_n$ and $\frac{B}{a_n} = -\frac{n(n-1)}{2(2n-1)} + \frac{\beta - 1}{r_1}$. Matching coefficients of $x^{n-2}$ and $x^{n-4}$ in $Q_n(x) = q_{n-2} P_{n-2}(x) + q_{n-4} P_{n-4}(x) + O(x^{n-6})$ yields $q_{n-2} = -r_1 S_0(n)$ and
+\[
+  q_{n-4} \;=\; \left(-r_1 r_2 \frac{(n - 2)(n - 3)}{2(2n - 5)} + r_1 r_2 \frac{n(n - 1)}{2(2n - 1)} - r_2(\beta - 1)\right) S_0(n) - 3 r_1 r_2 S_2(n).
+\]
+Substituting $q_{n-2}$ and $q_{n-4}$ into~\eqref{eq:orth}, the factor $(2n - 3)$ cancels in $\frac{2(\beta - 1)}{2n - 3} q_{n-2}$ and $(2n - 7)$ cancels in every term of $-\frac{2\beta}{2n - 7} q_{n-4}$, producing $C_0(n, \beta)$ and $C_2(n, \beta)$.
+\end{proof}
+
+\begin{corollary}\label{cor:coeff}
+As $n \to \infty$, $n\, C_0(n, \beta) \to 4 - 16\beta + 4\beta^2$ and $n\, C_2(n, \beta) \to 48\beta$. At $\beta = \frac{1}{9}$, we have $n\, C_0(n, \frac{1}{9}) \to \frac{184}{81} > 0$, $n\, C_2(n, \frac{1}{9}) \to \frac{16}{3} > 0$, and in fact $C_0(n, \frac{1}{9}) > 0$ and $C_2(n, \frac{1}{9}) > 0$ for every $n \ge 5$.
+\end{corollary}
+
+\begin{proof}
+Direct simplification gives $\frac{(2n-1)(2n-3)}{n(n-1)} - \frac{(2n-3)(2n-5)}{(n-2)(n-3)} = -\frac{8}{n} + O(n^{-2})$, so $n\, C_0(n, \beta) = 4(1 - \beta) - 8\beta - 4\beta(1 - \beta) + O(n^{-1}) = 4 - 16\beta + 4\beta^2 + O(n^{-1})$, while $n\, C_2(n, \beta) = 48\beta + O(n^{-1})$. At $\beta = \frac{1}{9}$ and $n = m + 5$ ($m \ge 0$), clearing denominators shows $C_0(m + 5, \frac{1}{9}) = \frac{184 m^3 + 1612 m^2 + 4256 m + 3278}{81(m+5)(m+4)(m+3)(m+2)} > 0$.
+\end{proof}
+
+\subsection{Step 3: Uniform Darboux Asymptotics and Riemann-Sum Lower Bounds}
+
+Fix any $\varepsilon \in (0, 1/10)$ and restrict to interior roots $x_k = \cos\theta_k$ with $\theta_k \in [\varepsilon, \pi - \varepsilon]$:
+\begin{equation}\label{eq:trunc}
+  S_0(n) \;\ge\; \sum_{\theta_k \in [\varepsilon, \pi - \varepsilon]} \frac{1}{\omega_n'(\cos\theta_k)^2}, \qquad
+  S_2(n) \;\ge\; \sum_{\theta_k \in [\varepsilon, \pi - \varepsilon]} \frac{\cos^2\theta_k}{\omega_n'(\cos\theta_k)^2}.
+\end{equation}
+By Darboux's uniform asymptotic formula (Szeg\H{o}~\cite[Theorem~8.21.2]{szego}), uniformly for $\theta \in [\varepsilon, \pi - \varepsilon]$ as $m \to \infty$,
+\[
+  P_m(\cos\theta) \;=\; \sqrt{\frac{2}{\pi m \sin\theta}} \cos\!\left(\left(m + \frac{1}{2}\right)\theta - \frac{\pi}{4}\right) + O_\varepsilon(m^{-3/2}),
+\]
+and via $\frac{d}{d\theta}P_m(\cos\theta) = -\frac{m}{\sin\theta}(P_{m-1}(\cos\theta) - \cos\theta\, P_m(\cos\theta))$,
+\[
+  \frac{d}{d\theta} P_m(\cos\theta) \;=\; -m\sqrt{\frac{2}{\pi m \sin\theta}} \sin\!\left(\left(m + \frac{1}{2}\right)\theta - \frac{\pi}{4}\right) + O_\varepsilon(m^{-1/2}).
+\]
+Set $\psi_n(\theta) := (n - \frac{1}{2})\theta - \frac{\pi}{4}$. Using $\cos\alpha - \cos(\alpha - 2\theta) = -2\sin\theta \sin(\alpha - \theta)$ and $\sin\alpha - \sin(\alpha - 2\theta) = 2\sin\theta \cos(\alpha - \theta)$, we obtain uniformly on $[\varepsilon, \pi - \varepsilon]$:
+\begin{align}
+  \omega_n(\cos\theta) &\;=\; -2\sqrt{\frac{2\sin\theta}{\pi n}}\, R(\theta)\sin\Phi_n(\theta) + O_\varepsilon(n^{-3/2}), \label{eq:om} \\
+  \frac{d}{d\theta}\omega_n(\cos\theta) &\;=\; -2n\sqrt{\frac{2\sin\theta}{\pi n}}\, R(\theta)\cos\Phi_n(\theta) + O_\varepsilon(n^{-1/2}), \label{eq:dom}
+\end{align}
+where $\Phi_n(\theta) := \psi_n(\theta) - \phi(\theta)$, and for $\beta = \frac{1}{9}$,
+\[
+  R(\theta) \;:=\; \sqrt{1 + 2\beta\cos(2\theta) + \beta^2} \;\in\; \left[\frac{8}{9}, \frac{10}{9}\right], \qquad
+  \phi(\theta) \;:=\; \arctan\!\left(\frac{\beta\sin(2\theta)}{1 + \beta\cos(2\theta)}\right).
+\]
+Since $|\phi'(\theta)| = \frac{2\beta|\cos(2\theta) + \beta|}{R(\theta)^2} \le \frac{2\beta}{1 - \beta} = \frac{1}{4}$, we have $\Phi_n'(\theta) \in [n - \frac{3}{4}, n - \frac{1}{4}]$, so $\Phi_n$ is strictly increasing on $[0, \pi]$.
+
+At every root $\theta_k \in [\varepsilon, \pi - \varepsilon]$, \eqref{eq:om} gives $|\sin\Phi_n(\theta_k)| = O_\varepsilon(n^{-1})$ and $|\cos\Phi_n(\theta_k)| = 1 - O_\varepsilon(n^{-2})$. Substituting into~\eqref{eq:dom} with $|\omega_n'(\cos\theta_k)| = |\frac{d}{d\theta}\omega_n(\cos\theta_k)| / \sin\theta_k$ yields uniformly
+\begin{equation}\label{eq:deriv}
+  \frac{1}{\omega_n'(\cos\theta_k)^2} \;=\; \frac{\pi}{n}\cdot \frac{\sin\theta_k}{8 R(\theta_k)^2}\,\bigl(1 + O_\varepsilon(n^{-1})\bigr).
+\end{equation}
+For every integer $m$ whose unique points $\theta_m^- < \theta_m^+$ satisfying $\Phi_n(\theta_m^\pm) = (m \pm \frac{1}{2})\pi$ lie in $[\varepsilon, \pi - \varepsilon]$, \eqref{eq:om} forces $\omega_n(\cos\theta_m^-)$ and $\omega_n(\cos\theta_m^+)$ to have opposite signs for all large $n$, producing at least one root $\theta_k^{(m)} \in (\theta_m^-, \theta_m^+)$. These disjoint intervals partition $[\varepsilon + O(n^{-1}), \pi - \varepsilon - O(n^{-1})]$ with lengths $\theta_m^+ - \theta_m^- = \frac{\pi}{n} + O(n^{-2})$. Substituting~\eqref{eq:deriv} into~\eqref{eq:trunc} and passing to the Riemann-sum limit, then letting $\varepsilon \to 0^+$, gives
+\[
+  \liminf_{n \to \infty} S_0(n) \;\ge\; S_0^*(\beta) \;:=\; \int_0^\pi \frac{\sin\theta\, d\theta}{8 R(\theta)^2}, \qquad
+  \liminf_{n \to \infty} S_2(n) \;\ge\; S_2^*(\beta) \;:=\; \int_0^\pi \frac{\cos^2\theta \sin\theta\, d\theta}{8 R(\theta)^2}.
+\]
+
+\subsection{Step 4: Exact Elementary Evaluation and Rational Certificate}
+
+Substituting $u = \cos\theta$ ($R(\theta)^2 = (1 - \beta)^2 + 4\beta u^2$) and setting $T(\beta) := \frac{1}{2\sqrt{\beta}}\arctan\!\left(\frac{2\sqrt{\beta}}{1 - \beta}\right)$:
+\[
+  S_0^*(\beta) \;=\; \frac{1}{4}\int_0^1 \frac{du}{(1 - \beta)^2 + 4\beta u^2} \;=\; \frac{T(\beta)}{4(1 - \beta)}, \qquad
+  S_2^*(\beta) \;=\; \frac{1}{4}\int_0^1 \frac{u^2\, du}{(1 - \beta)^2 + 4\beta u^2} \;=\; \frac{1 - (1 - \beta)T(\beta)}{16\beta}.
+\]
+Combining Lemma~\ref{lem:twosum}, Corollary~\ref{cor:coeff}, and Step~3 yields
+\[
+  \liminf_{n \to \infty} n\bigl(2 - I(x_1, \dots, x_n)\bigr)
+  \;\ge\; (4 - 16\beta + 4\beta^2) S_0^*(\beta) + 48\beta S_2^*(\beta)
+  \;=\; 3 - \frac{2(1 - \beta + \beta^2)}{1 - \beta}\, T(\beta) \;=:\; c(\beta).
+\]
+At $\beta = \frac{1}{9}$, we have $T(\frac{1}{9}) = \frac{3}{2}\arctan(\frac{3}{4})$ and $\frac{2(1 - 1/9 + 1/81)}{8/9} = \frac{73}{36}$, so
+\[
+  c\!\left(\frac{1}{9}\right) \;=\; 3 - \frac{73}{24}\arctan\!\left(\frac{3}{4}\right) \;\approx\; 1.0426841274.
+\]
+By the alternating Maclaurin series for $\arctan(z)$ ($0 < z < 1$),
+\[
+  \arctan\!\left(\frac{3}{4}\right) \;<\; \frac{3}{4} - \frac{1}{3}\left(\frac{3}{4}\right)^3 + \frac{1}{5}\left(\frac{3}{4}\right)^5 \;=\; \frac{3363}{5120},
+\]
+whence
+\[
+  c\!\left(\frac{1}{9}\right) \;>\; 3 - \frac{73}{24}\cdot \frac{3363}{5120} \;=\; \frac{41047}{40960} \;>\; 1.
+\]
+Thus $\min I(x_1, \dots, x_n) \le 2 - \frac{41047}{40960\,n}$ for all sufficiently large $n$, completing the disproof of Erd\H{o}s Problem~\#1131. \qed
+
+\section{Formal, Symbolic, and High-Precision Verification}
+
+\noindent\textbf{Lean~4 Formalization:} The standalone Lean~4.37 file \texttt{lean1131/Erdos1131.lean} ($255$ lines, pure Lean stdlib, zero external dependencies, zero \texttt{sorry}, zero custom axioms) formally certifies all $15$ algebraic and rational theorems of Steps~1, 2, and~4, including the Step~1 Legendre recurrence elimination and $\le \frac{50}{243} < 1$ ratio bound, Lemma~\ref{lem:twosum} cancellation, $C_0(n, 1/9) > 0$ and $C_2(n, 1/9) > 0$ for all $n \ge 5$, the alternating tail-pair bound for $\arctan(3/4)$, and four \textbf{zero-axiom} pure kernel \texttt{decide} theorems (\texttt{n5\_exact\_witness}, \texttt{step4\_beta\_one\_ninth\_coeff}, \texttt{step4\_arctan\_3\_4\_three\_term\_exact}, and \texttt{step4\_disproof\_gt\_one} certifying $\frac{41047}{40960} > 1$).
+
+\medskip
+\noindent\textbf{Independent Symbolic and High-Precision Verifiers:} Two independent Python verification scripts (\texttt{verify\_1131.py} and \texttt{indep\_verify\_1131.py}) verify every algebraic identity and numerical prediction of Theorem~\ref{thm:main}:
+\begin{itemize}
+  \item Symbolic verification in SymPy confirms the Step~1 factorization, Lemma~\ref{lem:twosum}, Corollary~\ref{cor:coeff} positivity for all $n \ge 5$, and the exact closed-form integral $c(1/9) = 3 - \frac{73}{24}\arctan(3/4) > \frac{41047}{40960} > 1$.
+  \item Direct $50$-digit \texttt{mpmath} term-by-term polynomial integration of $2 - I(\omega_n)$ agrees with Lemma~\ref{lem:twosum}'s $C_0 S_0 + C_2 S_2$ to $\le 1.8 \times 10^{-49}$ (and Gauss--Legendre quadrature confirms agreement to $\le 2.6 \times 10^{-15}$ up to $n = 80$, with $n(2 - I(\omega_n))$ converging cleanly: $1.13045$ at $n=5 \to 1.06732$ at $n=20 \to 1.04576$ at $n=160 \to 1.042684$).
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{erdos1131}
+T.~Bloom, \emph{Erd\H{o}s Problem~\#1131}, \url{https://www.erdosproblems.com/1131}, accessed December~4, 2026.
+
+\bibitem{esvv1994}
+P.~Erd\H{o}s, J.~Szabados, A.~K.~Varma, and P.~V\'ertesi, \emph{On an interpolation theoretical extremal problem}, Studia Sci.\ Math.\ Hungar.\ \textbf{29} (1994), 55--60.
+
+\bibitem{szabados}
+J.~Szabados, \emph{On the $L^2$-norm of the fundamental polynomials of Lagrange interpolation}, J.\ Approx.\ Theory.
+
+\bibitem{bt}
+L.~Brutman and G.~Toledano, \emph{On the integral of the sum of squares of Lagrange fundamental polynomials}, Numer.\ Algorithms.
+
+\bibitem{szego}
+G.~Szeg\H{o}, \emph{Orthogonal Polynomials}, 4th ed., AMS Colloquium Publications \textbf{23}, Providence, RI, 1975.
+
+\bibitem{zeraoulia2026}
+R.~Zeraoulia, \emph{On Erd\H{o}s Problem~\#1131} (conditional on an Airy-kernel conjecture), preprint, 2026.
+\end{thebibliography}
+
+\end{document}

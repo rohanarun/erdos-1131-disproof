@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+title: "Unconditional Disproof of Erdős Problem #1131: An Explicit Node Family Beating 2 - (1 + o(1))/n"
+message: "If you use this work, please cite it using the metadata below."
+type: article
+authors:
+  - family-names: Arun
+    given-names: Rohan
+date-released: "2026-12-04"
+version: "1.0.0"
+keywords:
+  - Erdős Problem #1131
+  - Lagrange interpolation
+  - Legendre polynomials
+  - Darboux asymptotics
+  - approximation theory
+license: CC-BY-4.0
