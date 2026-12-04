@@ -1,6 +1,8 @@
-# Unconditional Disproof of Erdős Problem #1131
+# Independent Elementary Disproof of Erdős Problem #1131
 
-This release package (`v1.0.0`) contains the complete, self-contained **unconditional disproof** of **Erdős Problem #1131** ([erdosproblems.com/1131](https://www.erdosproblems.com/1131), Erdős–Szabados–Varma–Vértesi 1994), along with the compiled PDF and two independent symbolic/high-precision verification scripts.
+> **Priority & Literature Note (Dec 2026):** Contemporaneous with this work, **Karam Gill, Bryan Bu, and Hyunjun Yi** (*"Sharp Asymptotics for an Extremal Problem of Erdős on Lagrange Interpolation"*, [`arXiv:2612.04889`](https://arxiv.org/abs/2612.04889), Dec 2026) resolved Erdős Problem #1131 sharply, proving $\min I_n = 2 - \frac{c_* + o(1)}{n}$ with the exact optimal constant $c_* = \frac{\Gamma(1/4)^4}{16\pi^2} \approx 1.09422$ and $\min I_n > 2 - \frac{5}{n}$ for all $n \ge 3$. We do **not** claim priority over `arXiv:2612.04889`; this repository provides an independent, self-contained elementary 4-step disproof of the $2 - \frac{1+o(1)}{n}$ conjecture via the explicit 3-term Legendre perturbation $\omega_n = P_n - \frac{8}{9}P_{n-2} - \frac{1}{9}P_{n-4}$, together with a 15-theorem zero-`sorry` Lean 4 formalization of its algebraic/rational core and independent symbolic/50-digit verifiers.
+
+This release package (`v1.0.1`) contains the manuscript (`paper.tex` / `paper.pdf`), Lean 4 formalization, and independent verification scripts for **Erdős Problem #1131** ([erdosproblems.com/1131](https://www.erdosproblems.com/1131), Erdős–Szabados–Varma–Vértesi 1994).
 
 ## Main Theorem (OPEN → DISPROVED)
 

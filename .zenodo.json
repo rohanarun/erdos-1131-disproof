@@ -1,9 +1,9 @@
 {
-  "title": "Unconditional Disproof of Erdős Problem #1131: An Explicit Node Family Beating 2 - (1 + o(1))/n",
+  "title": "An Independent Elementary Disproof of Erdős Problem #1131: An Explicit Node Family Beating 2 - (1 + o(1))/n",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "1.0.0",
-  "description": "We unconditionally disprove Erdős Problem #1131 (whether min_{x_1 < ... < x_n in [-1,1]} int_{-1}^1 sum l_k(x)^2 dx = 2 - (1 + o(1))/n). Using the explicit node polynomial omega_n(x) = P_n(x) - (8/9)P_{n-2}(x) - (1/9)P_{n-4}(x) (n >= 5), we prove in four self-contained steps that all n roots are real, simple, and lie in [-1,1], and that liminf n(2 - I(omega_n)) >= 3 - (73/24)arctan(3/4) ~ 1.042684 > 41047/40960 > 1. Includes independent SymPy and 50-digit mpmath verifiers.",
+  "version": "1.0.1",
+  "description": "Independent elementary 4-step disproof of the 2 - (1 + o(1))/n conjecture in Erdős Problem #1131 via the explicit 3-term Legendre node polynomial omega_n(x) = P_n(x) - (8/9)P_{n-2}(x) - (1/9)P_{n-4}(x) (n >= 5), proving liminf n(2 - I(omega_n)) >= 3 - (73/24)arctan(3/4) ~ 1.042684 > 41047/40960 > 1, with a 15-theorem zero-sorry Lean 4 formalization and independent SymPy/50-digit mpmath verifiers. Credits Gill, Bu, and Yi (arXiv:2612.04889, Dec 2026) for the contemporaneous sharp resolution with optimal constant c* = Gamma(1/4)^4 / (16 pi^2).",
   "creators": [
     {
       "name": "Arun, Rohan"
@@ -14,7 +14,7 @@
     "Lagrange interpolation",
     "Legendre polynomials",
     "approximation theory",
-    "disproof"
+    "Lean 4"
   ],
   "license": "CC-BY-4.0",
   "access_right": "open"

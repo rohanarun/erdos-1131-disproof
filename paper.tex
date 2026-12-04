@@ -11,7 +11,7 @@
 
 \newcommand{\sgn}{\operatorname{sgn}}
 
-\title{Unconditional Disproof of Erd\H{o}s Problem~\#1131:\\An Explicit Node Family Beating \texorpdfstring{$2 - \frac{1 + o(1)}{n}$}{2 - (1 + o(1))/n}}
+\title{An Independent Elementary Disproof of Erd\H{o}s Problem~\#1131:\\An Explicit Node Family Beating \texorpdfstring{$2 - \frac{1 + o(1)}{n}$}{2 - (1 + o(1))/n}}
 \author{Rohan Arun}
 \date{December 2026}
 
@@ -57,9 +57,9 @@ Fej\'er observed that for the Gauss--Lobatto nodes (the zeros of $P_n(x) - P_{n-
   \min_{-1 \le x_1 < \dots < x_n \le 1} I(x_1, \dots, x_n) \;=\; 2 - \frac{1 + o(1)}{n}
   \qquad \text{as } n \to \infty.
 \]
-Note that a recent preprint of Zeraoulia~\cite{zeraoulia2026} approached Problem~\#1131 conditionally on an unproved Airy-kernel conjecture; no unconditional disproof was previously known.
+\noindent\emph{Priority \& Literature Note.} Contemporaneous with this work, Gill, Bu, and Yi~\cite{gby2026} (\texttt{arXiv:2612.04889}, December~2026) established the sharp asymptotics $\min I_n = 2 - \frac{c_* + o(1)}{n}$ with the exact optimal constant $c_* = \frac{\Gamma(1/4)^4}{16\pi^2} \approx 1.09422$ together with the finite-$n$ lower bound $\min I_n > 2 - \frac{5}{n}$ for all $n \ge 3$ (see also Zeraoulia~\cite{zeraoulia2026} for an earlier conditional Airy-kernel approach). We do not claim priority over~\cite{gby2026}; this note records an independent, completely elementary four-step disproof via a three-term Legendre perturbation, accompanied by a $15$-theorem zero-\texttt{sorry} Lean~4 formalization of its algebraic and rational core.
 
-We resolve Erd\H{o}s Problem~\#1131 unconditionally in the negative via an explicit one-parameter perturbation of the Gauss--Lobatto polynomial.
+We prove the following self-contained unconditional refutation of $2 - \frac{1 + o(1)}{n}$.
 
 \begin{theorem}[Unconditional Disproof of Erd\H{o}s Problem~\#1131]\label{thm:main}
 For every integer $n \ge 5$, let $P_m$ be the $m$-th Legendre polynomial normalized by $P_m(1) = 1$, and define
@@ -261,6 +261,9 @@ L.~Brutman and G.~Toledano, \emph{On the integral of the sum of squares of Lagra
 
 \bibitem{szego}
 G.~Szeg\H{o}, \emph{Orthogonal Polynomials}, 4th ed., AMS Colloquium Publications \textbf{23}, Providence, RI, 1975.
+
+\bibitem{gby2026}
+K.~Gill, B.~Bu, and H.~Yi, \emph{Sharp Asymptotics for an Extremal Problem of Erd\H{o}s on Lagrange Interpolation}, \texttt{arXiv:2612.04889}, December~2026.
 
 \bibitem{zeraoulia2026}
 R.~Zeraoulia, \emph{On Erd\H{o}s Problem~\#1131} (conditional on an Airy-kernel conjecture), preprint, 2026.
